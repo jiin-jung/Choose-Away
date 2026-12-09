@@ -1,0 +1,22 @@
+# OS & Editor
+.DS_Store
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Java / Gradle
+server/.gradle/
+server/build/
+server/out/
+!server/gradle/wrapper/gradle-wrapper.jar
+
+# Node / Vite
+client/node_modules/
+client/dist/
+client/.vite/
+
+# Environment & Logs
+.env
+.env.local
+*.log
