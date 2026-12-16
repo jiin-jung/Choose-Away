@@ -85,13 +85,14 @@ docker compose up -d
 ```
 
 ### 2. Backend (`server/`)
-> 참고: 로컬에 Gradle이 설치되어 있다면 `server/`에서 `gradle wrapper`로 Wrapper를 생성한 뒤 실행하세요. (IntelliJ IDEA로 열면 자동 동기화됩니다.)
+Java 21이 필요합니다. 저장소에는 `server/gradle/wrapper/gradle-wrapper.properties`(Gradle 8.14)만 포함되어 있고 `gradlew` 스크립트는 없으므로, 로컬에 설치된 Gradle로 Wrapper를 먼저 생성한 뒤 실행하거나 `gradle bootRun`을 직접 실행합니다. (IntelliJ IDEA로 `server/`를 열면 Gradle이 자동으로 동기화됩니다.)
 
 ```bash
 cd server
+gradle wrapper
 ./gradlew bootRun
 ```
 - 기본 `local` 프로필은 H2 인메모리 DB로 즉시 기동됩니다 (`http://localhost:8080/api/health`, Swagger UI: `/swagger-ui.html`).
-- PostgreSQL + Redis 사용 시 `--spring.profiles.active=postgres`로 실행합니다.
+- PostgreSQL + Redis 사용 시 `./gradlew bootRun --args='--spring.profiles.active=postgres'`로 실행합니다.
 
 클라이언트 개발 서버는 `/api` 요청을 `http://localhost:8080`에 프록시합니다.
